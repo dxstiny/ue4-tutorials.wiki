@@ -5,7 +5,7 @@ Create a blueprint class with the character as the parent. I have called it "BP_
 Add a sphere component, to see it later in-game, of course, you can also use any other mesh.
 Add a delay required for the AI to find its navigation network (which we will implement later) and add a "Get All Actors Of Class" node, leave the Actor Class empty for now. Get the first element and add it as a target actor to an "AI Move To" node. Your blueprint should now look like this:
 
-![AI BeginPlay](github-ressources/tower-defence/aiBeginPlay.png)
+![AI Begin Play](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/aiBeginPlay.png)
 
 We will implement the damage taken later on.
 
@@ -14,10 +14,15 @@ Let's spawn our AI now. Create another blueprint class and choose the actor as t
 To simplify our program, create an event and call it using a looping timer. To keep our blueprint customisable, I made the timer's time a visible (float) variable.
 In our custom event, enter a Do N node that allows us to limit the number of spawned AIs to a custom number. In the Do N, call "Spawn AI From Class" and select the blueprint you created earlier. Your event diagram should now look like this:
 
+![Spawn](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/spawn.png)
+
 # End
 Now let's create our end, to do this create a blueprint actor class again. This time add a capsule collision component. In the BeginOverlap event, check that the other Actor is the AI by casting to your AI blueprint. Hide it in the game and call a function 'Take Damage'. In this function, you basically decrease the value of your health variable and check whether the game is already over or not. After you have taken damage, back in the EventGraph, destroy the AI with the DestroyActor function.
 
-Sie können nun auch den End-Blueprint in Ihrem KI-Blueprint auswählen (im Knoten "Get All Actors Of Class").
+![End](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/end.png)
+![End](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/end-takeDamage.png)
+
+You can now also select the End Blueprint in your AI Blueprint (in the "Get All Actors Of Class" node).
 
 # Testing AI Movement
 Our AI should now be able to move from start to finish, once you have added a Nav Mesh Bounds Volume to your map you can toggle the visibility of the good areas detected by pressing "P".
