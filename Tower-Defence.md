@@ -21,3 +21,6 @@ Sie können nun auch den End-Blueprint in Ihrem KI-Blueprint auswählen (im Knot
 Our AI should now be able to move from start to finish, once you have added a Nav Mesh Bounds Volume to your map you can toggle the visibility of the good areas detected by pressing "P".
 Now add your spawn end blueprints to your level and start the script.
 But don't forget to set the spawn variables ;)
+
+# TO BE CONTINUED
+Towers / Turrets will be following shortly
