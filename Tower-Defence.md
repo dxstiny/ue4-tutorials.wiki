@@ -5,6 +5,8 @@ Create a blueprint class with the character as the parent. I have called it "BP_
 Add a sphere component, to see it later in-game, of course, you can also use any other mesh.
 Add a delay required for the AI to find its navigation network (which we will implement later) and add a "Get All Actors Of Class" node, leave the Actor Class empty for now. Get the first element and add it as a target actor to an "AI Move To" node. Your blueprint should now look like this:
 
+![AI BeginPlay](github-ressources/tower-defence/aiBeginPlay.png)
+
 We will implement the damage taken later on.
 
 # Spawn
