@@ -1,3 +1,5 @@
+This project was created with Unreal Engine 4.26.1. The project may not be fully compatible with future or previous versions of the Unreal Engine.
+
 For this tutorial, I am using an empty game template using blueprints.
 
 # Adding The AI
