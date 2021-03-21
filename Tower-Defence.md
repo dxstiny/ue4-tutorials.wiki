@@ -49,7 +49,7 @@ It is time to add two variables. One is called "enemy" and is of type "BP_AI" (o
 The second variable will be called "DamageToEnemy" and is a float. Check "Expose On Spawn" and make it public as well.
 Then, in our "Begin Play" event, add a branch and check, if the variable "Enemy" is valid. If so, set the Homing Target Component of the projectile movement to "Enemy"'s capsule component, like this:
 
-// image
+![Shot](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/shot.png)
 
 # TO BE CONTINUED
 Towers / Turrets will be following shortly
