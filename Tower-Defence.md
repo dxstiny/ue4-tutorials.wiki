@@ -31,5 +31,25 @@ Our AI should now be able to move from start to finish, once you have added a Na
 Now add your spawn end blueprints to your level and start the script.
 But don't forget to set the spawn variables ;)
 
+# Adding Towers
+
+## Missiles / Shots
+Let's start first with the shots that our turrets will shoot at the AI.
+Create an Actor blueprint class and name it 'BP_TurretShot', or whatever you prefer. Add any mesh component to it (e.g. a bullet) that will be visible as a shot. Next, add a 'Projectile Movement' component to your blueprint. Adjust the setting as follows:
+
+- Initial Speed: 250
+- Max Speed: 500
+- Projectile Gravity Scale: 0
+- Is Homing Projectile: true (checked)
+- Homing Acceleration Magnitude: 13000
+
+you can tweak these settings later on
+
+It is time to add two variables. One is called "enemy" and is of type "BP_AI" (or whatever you called it). Activate "Expose On Spawn" and make it public.
+The second variable will be called "DamageToEnemy" and is a float. Check "Expose On Spawn" and make it public as well.
+Then, in our "Begin Play" event, add a branch and check, if the variable "Enemy" is valid. If so, set the Homing Target Component of the projectile movement to "Enemy"'s capsule component, like this:
+
+// image
+
 # TO BE CONTINUED
 Towers / Turrets will be following shortly
