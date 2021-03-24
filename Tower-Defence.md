@@ -56,7 +56,6 @@ Create an actor blueprint and call it "BP_Tower". Add some static mesh that's go
 
 ### Creating the Material For the range
 Create a material and call it "M_Area". Switch the blend mode to "Translucent". Add a "Constant 3Vector" to your material graph (right click and search or left click while pressing [3]) and select any colour. Connect it to the "Base Color" pin. Add a "Constant" to your material graph (right click and search or left click while pressing [1]), select any opacity between 0 and 1 and connect it to the Opacity pin. You now successfully created a basic material.
-
 ![M_Area](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/m_area.png)
 
 ### Continuing our tower
