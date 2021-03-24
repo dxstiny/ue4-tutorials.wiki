@@ -57,7 +57,7 @@ Create an actor blueprint and call it "BP_Tower". Add some static mesh that's go
 ### Creating the Material For the range
 Create a material and call it "M_Area". Switch the blend mode to "Translucent". Add a "Constant 3Vector" to your material graph (right click and search or left click while pressing [3]) and select any colour. Connect it to the "Base Color" pin. Add a "Constant" to your material graph (right click and search or left click while pressing [1]), select any opacity between 0 and 1 and connect it to the Opacity pin. You now successfully created a basic material.
 
-[pic]
+![M_Area](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/m_area.png)
 
 ### Continuing our tower
 - Set the cylinder's material to "M_Area" and don't forget to set the collision preset of the cylinder to "NoCollision".
@@ -67,19 +67,20 @@ Create a material and call it "M_Area". Switch the blend mode to "Translucent". 
 - Add two (public) visible variables of type float called "ShotCooldown" and "Damage".
 - Add a boolean variable and call it "CanShoot".
 - Add a variable called EnemiesInRange and make it type "BP_AI" (object reference). Make it an array by pressing on the icon right of the Variable Type dropdown in the "Details" panel. This variable will store all enemies in our range that can be attacked.
+![Turret Variables](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/turretVars.png)
 - Add a "Begin overlap" event to the capsule collision, by casting "Other actor" to "BP_AI", we check, whether the other actor taking part in the collision is actually an enemy. If so, we add the enemy to our "EnemiesInRange" array.
-[pic]
+![Turret Begin Overlap](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/turretBeginOverlap.png)
 - Add an "End overlap" event to the capsule collision, and cast it to "BP_AI" as well. On success, we remove the enemy from our "EnemiesInRange" array, as he is now out of range.
-[pic]
+![Turret End Overlap](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/turretEndOverlap.png)
 - Add the custom "Shoot" event. It takes a "BP_AI" object reference as input.
   1. Check for the variable "CanShoot".
   2. If true, "SpawnActor from class" and select "BP_TurretShot" as its class. You should now be able to see the two custom pins "AI Enemy" and "Damage To Enemy"; connect the respective variable/input argument to it.
   3. Set the variable "CanShoot" to false
   4. wait until the (set via a public variable) cooldown finished
   5. Set the variable "CanShoot" to true
-[pic]
+![Turret Shoot](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/turretShoot.png)
 - Add an "Event Tick" event. Check if the length of "EnemiesInRange" is greater than 0 (if at least one enemy is in range) and call the event from the previous step. Connect "Get" "EnemiesInRange" at index 0 to the input argument.
-[pic]
+![Turret Event Tick](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/turretTick.png)
 
 # Creating an example level
 1. Create a new "Default" level.
