@@ -51,5 +51,19 @@ Then, in our "Begin Play" event, add a branch and check, if the variable "Enemy"
 
 ![Shot](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/shot.png)
 
-# TO BE CONTINUED
-Towers / Turrets will be following shortly
+## The Tower
+Create an actor blueprint and call it "BP_Tower". Add some static mesh that's going to represent your tower later. Add a capsule collision, this capsule collision will be the range of your turret, make it as big as you want. To see the area, let's create a cylinder with scale z = 0, scale the x and y values so that it matches the capsule collision's range.
+
+### Creating the Material For the range
+Create a material and call it "M_Area". Switch the blend mode to "Translucent". Add a "Constant 3Vector" to your material graph (right click and search or left click while pressing [3]) and select any colour. Connect it to the "Base Color" pin. Add a "Constant" to your material graph (right click and search or left click while pressing [1]), select any opacity between 0 and 1 and connect it to the Opacity pin. You now successfully created a basic material.
+
+[pic]
+
+### Continuing our tower
+- Set the cylinder's material to "M_Area" and don't forget to set the collision preset of the cylinder to "NoCollision".
+- Add a "Scene" Component. This will be the spawn locations for our shots / missiles that we created earlier.
+
+### Making it shoot
+- Add two (public) visible variables of type float called "ShotCooldown" and "Damage".
+- Add a boolean variable and call it "CanShoot".
+- Add a variable called EnemiesInRange and make it type "BP_AI" (object reference). Make it an array by pressing on the icon right of the Variable Type dropdown in the "Details" panel. This variable will store all enemies in our range that can be attacked.
