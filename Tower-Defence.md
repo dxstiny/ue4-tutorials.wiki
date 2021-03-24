@@ -87,7 +87,7 @@ Create a material and call it "M_Area". Switch the blend mode to "Translucent". 
 3. Add the end blueprint to a location of your choice.
 4. Add some towers
 5. Modify the public variables from the details panel. (don't forget to set the spawn quantity and delay)
-6. Enjoy ;)
+6. Enjoy :)
 
 # Summarising
 If you've done everything correctly and I documented everything correctly, you should now have a simple tower defence game already.
