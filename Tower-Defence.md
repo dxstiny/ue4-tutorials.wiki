@@ -67,3 +67,28 @@ Create a material and call it "M_Area". Switch the blend mode to "Translucent". 
 - Add two (public) visible variables of type float called "ShotCooldown" and "Damage".
 - Add a boolean variable and call it "CanShoot".
 - Add a variable called EnemiesInRange and make it type "BP_AI" (object reference). Make it an array by pressing on the icon right of the Variable Type dropdown in the "Details" panel. This variable will store all enemies in our range that can be attacked.
+- Add a "Begin overlap" event to the capsule collision, by casting "Other actor" to "BP_AI", we check, whether the other actor taking part in the collision is actually an enemy. If so, we add the enemy to our "EnemiesInRange" array.
+[pic]
+- Add an "End overlap" event to the capsule collision, and cast it to "BP_AI" as well. On success, we remove the enemy from our "EnemiesInRange" array, as he is now out of range.
+[pic]
+- Add the custom "Shoot" event. It takes a "BP_AI" object reference as input.
+  1. Check for the variable "CanShoot".
+  2. If true, "SpawnActor from class" and select "BP_TurretShot" as its class. You should now be able to see the two custom pins "AI Enemy" and "Damage To Enemy"; connect the respective variable/input argument to it.
+  3. Set the variable "CanShoot" to false
+  4. wait until the (set via a public variable) cooldown finished
+  5. Set the variable "CanShoot" to true
+[pic]
+- Add an "Event Tick" event. Check if the length of "EnemiesInRange" is greater than 0 (if at least one enemy is in range) and call the event from the previous step. Connect "Get" "EnemiesInRange" at index 0 to the input argument.
+[pic]
+
+# Creating an example level
+1. Create a new "Default" level.
+2. Add the spawn blueprint to a location of your choice.
+3. Add the end blueprint to a location of your choice.
+4. Add some towers
+5. Modify the public variables from the details panel. (don't forget to set the spawn quantity and delay)
+6. Enjoy ;)
+
+# Summarising
+If you've done everything correctly and I documented everything correctly, you should now have a simple tower defence game already.
+If not, feel free to create an issue so that I can try to help you.
