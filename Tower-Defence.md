@@ -19,7 +19,7 @@ In our custom event, enter a Do N node that allows us to limit the number of spa
 ![Spawn](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/spawn.png)
 
 # End
-Now let's create our end, to do this create a blueprint actor class again. This time add a capsule collision component. In the BeginOverlap event, check that the other Actor is the AI by casting to your AI blueprint. Hide it in the game and call a function 'Take Damage'. In this function, you basically decrease the value of your health variable and check whether the game is already over or not. After you have taken damage, back in the EventGraph, destroy the AI with the DestroyActor function.
+Now let's create our end, to do this create a blueprint actor class again. This time add a capsule collision component. In the BeginOverlap event, check that the other Actor is the AI by casting to your AI blueprint. Hide it in the game and call a function "Take Damage". In this function, you basically decrease the value of your health variable and check whether the game is already over or not. After you have taken damage, back in the EventGraph, destroy the AI with the DestroyActor function.
 
 ![End](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/end.png)
 ![End](https://github.com/dxstiny/ue4-tutorials/blob/main/github-ressources/tower-defence/end-takeDamage.png)
@@ -35,7 +35,7 @@ But don't forget to set the spawn variables ;)
 
 ## Missiles / Shots
 Let's start first with the shots that our turrets will shoot at the AI.
-Create an Actor blueprint class and name it 'BP_TurretShot', or whatever you prefer. Add any mesh component to it (e.g. a bullet) that will be visible as a shot. Next, add a 'Projectile Movement' component to your blueprint. Adjust the setting as follows:
+Create an Actor blueprint class and name it "BP_TurretShot", or whatever you prefer. Add any mesh component to it (e.g. a bullet) that will be visible as a shot. Next, add a "Projectile Movement" component to your blueprint. Adjust the setting as follows:
 
 - Initial Speed: 250
 - Max Speed: 500
